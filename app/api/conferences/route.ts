@@ -11,18 +11,26 @@ export async function GET() {
   const [header, ...rest] = rows;
   const norm = (s: any) => s?.toString().trim().toLowerCase();
   const col = (name: string) => header.findIndex(h => norm(h) === name);
+
   const iTopic = col('topic');
   const iDate = col('date');
   const iParty = col('party');
   const iDur = col('duration');
   const iYT = col('youtube');
 
-  const items: ConferenceRow[] = rest.map(r => ({
-    topic: (r[iTopic] || '').toString(),
-    date: (r[iDate] || '').toString(),
-    party: (r[iParty] || '').toString().toUpperCase() === 'NTK' ? 'NTK' : 'TVK',
-    durationMin: r[iDur] ? Number(r[iDur]) : 0,
-    youtube: r[iYT]?.toString() || undefined,
-  })).filter(x => x.party === 'NTK' || x.party === 'TVK');
+  const items: ConferenceRow[] = [];
+  for (const r of rest) {
+    const topic = (r[iTopic] || '').toString();
+    const date = (r[iDate] || '').toString();
+    const partyRaw = (r[iParty] || '').toString().toUpperCase();
+    const party = partyRaw === 'NTK' ? ('NTK' as const) : partyRaw === 'TVK' ? ('TVK' as const) : undefined;
+    const durationMin = r[iDur] ? Number(r[iDur]) : 0;
+    const youtube = r[iYT]?.toString() || undefined;
+
+    if (party) {
+      items.push({ topic, date, party, durationMin, youtube });
+    }
+  }
+
   return NextResponse.json({ items });
 }
