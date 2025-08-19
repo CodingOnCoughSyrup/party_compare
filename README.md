@@ -21,7 +21,7 @@ npm run build && npm start
 ```
 
 ## Notes
-
+- All data is from November 1, 2024. In every chart, "lifetime" refers to the period starting on November 1 to ensure a fair comparison.
 - App Router with a server `page.tsx` and client child components per page.
 - `viewport` & `themeColor` are exported separately (see `app/layout.tsx`).
 - No `"type": "module"` in `package.json`; configs use CommonJS.

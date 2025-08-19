@@ -23,6 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LoadingProvider>
           <Navbar />
           <main className="mx-auto max-w-6xl px-4 py-6">
+            <p className="mb-4 text-sm text-gray-600">
+              All data is from November 1, 2024. In every chart, "lifetime" refers to the period starting on November 1 to show a fair comparison.
+            </p>
             {children}
           </main>
         </LoadingProvider>
