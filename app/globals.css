@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Abstract soothing background */
+body {
+  @apply bg-gradient-to-br from-pastelBlue via-pastelPink to-pastelTeal min-h-screen text-gray-900;
+}
+
+.btn {
+  @apply rounded-2xl px-5 py-3 font-semibold shadow-soft transition-transform hover:scale-[1.02] active:scale-95;
+}
+
+.card {
+  @apply rounded-3xl bg-white/70 backdrop-blur border border-white/40 shadow-soft;
+}
+
+.tile {
+  @apply p-5 md:p-6 rounded-3xl bg-white/80 backdrop-blur border border-white/40 shadow-soft;
+}
+
+/* Emoji link glow */
+.emoji-link {
+  text-decoration: none;
+}
+.emoji-link:hover, .emoji-link:focus {
+  filter: drop-shadow(0 0 10px rgba(99,102,241,0.8));
+}
+
+/* Loading overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+}
+.loading-spinner {
+  width: 54px;
+  height: 54px;
+  border: 5px solid #ddd;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Table styles */
+.table {
+  @apply w-full text-left;
+}
+.table th, .table td {
+  @apply px-3 md:px-4 py-2 align-middle;
+}
+.table th {
+  @apply text-sm md:text-base font-semibold text-gray-700;
+}
+.table td {
+  @apply text-sm md:text-base;
+}
+
+/* Keep emojis spaced correctly */
+.big-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-right: 0.35rem;
+}
+
+/* Quote typography */
+.quote {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
